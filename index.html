@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Pro - Sécurisé</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0b0e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(18, 20, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff0044, #00ff88);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .login-subtitle {
+            color: #6b6f7c;
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .input-label {
+            display: block;
+            color: #8f94a5;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .input-wrapper input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 20px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            transition: all 0.3s ease;
+        }
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #ff0044;
+            box-shadow: 0 0 0 4px rgba(255, 0, 68, 0.1);
+        }
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(0, 255, 136, 0.03);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 12px;
+        }
+        .security-badge span {
+            color: #8f94a5;
+            font-size: 12px;
+        }
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, #ff0044, #d10038);
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 24px;
+        }
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(255, 0, 68, 0.4);
+        }
+        .error-message {
+            color: #ff0044;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+            min-height: 20px;
+        }
+        .main-content {
+            width: 100%;
+            max-width: 420px;
+            display: none;
+        }
+        .session-card {
+            background: rgba(18, 20, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            padding: 30px;
+        }
+        .timer-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .timer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .timer-label {
+            color: #8f94a5;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .timer-value {
+            color: #00ff88;
+            font-size: 32px;
+            font-weight: 700;
+            font-family: monospace;
+            text-align: center;
+        }
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8f94a5;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255, 0, 68, 0.1);
+            border-color: #ff0044;
+            color: #ff0044;
+        }
+        .calculator-title {
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            margin: 25px 0 20px;
+            text-transform: uppercase;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .calc-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 14px;
+            color: white;
+            font-family: monospace;
+            text-align: center;
+            width: 100%;
+        }
+        .calc-input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+        .calc-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            color: #0a0b0e;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result-box {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            display: none;
+        }
+        .result-time {
+            font-size: 42px;
+            color: #00ff88;
+            font-family: monospace;
+        }
+        .history-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ===========================================
+// FIREBASE CONFIGURATION - SOLOY NY AN'AO RAHA TSY IZAO
+// ===========================================
+const firebaseConfig = {
+    apiKey: "AIzaSyC8POr3GzJJhKbDvVPAW5fv8aunENmc0",
+    authDomain: "aviator-b9033.firebaseapp.com",
+    projectId: "aviator-b9033",
+    storageBucket: "aviator-b9033.firebasestorage.googleapis.com",
+    messagingSenderId: "464503369764",
+    appId: "1:464503369764:web:8bfc4669e309eb8ace28b1"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// ===========================================
+// CODE LOGIQUE
+// ===========================================
+const CODE_INITIAL = "raphaa";
+const CODE_APRES = "raphaa09";
+let codeActuel = CODE_INITIAL;
+let timerInterval;
+let timeLeft = 20 * 60;
+let historyData = JSON.parse(localStorage.getItem('aviator_history')) || [];
+
+// Fonction pour obtenir un ID unique du téléphone
+function getDeviceId() {
+    let deviceId = localStorage.getItem('device_id');
+    
+    if (!deviceId) {
+        const infos = [
+            navigator.userAgent,
+            screen.width + 'x' + screen.height,
+            new Date().getTimezoneOffset(),
+            navigator.language || 'fr'
+        ];
+        
+        let hash = 0;
+        const str = infos.join('###');
+        for (let i = 0; i < str.length; i++) {
+            hash = ((hash << 5) - hash) + str.charCodeAt(i);
+            hash |= 0;
+        }
+        
+        deviceId = 'DEV_' + Math.abs(hash).toString(36);
+        localStorage.setItem('device_id', deviceId);
+    }
+    
+    return deviceId;
+}
+
+// Vérification du code
+async function verifyCode() {
+    const enteredCode = document.getElementById('accessCode').value;
+    const message = document.getElementById('loginMessage');
+    const deviceId = getDeviceId();
+    
+    // Vérifier si le code est valide (raphaa ou raphaa09)
+    if (enteredCode !== CODE_INITIAL && enteredCode !== CODE_APRES) {
+        message.textContent = '❌ Code invalide';
+        return;
+    }
+    
+    try {
+        const docRef = db.collection('devices').doc(enteredCode);
+        const doc = await docRef.get();
+        
+        if (doc.exists) {
+            const data = doc.data();
+            
+            if (data.deviceId === deviceId) {
+                // Même appareil - autorisé
+                loginSuccess(enteredCode);
+            } else {
+                // Appareil différent - refusé
+                message.textContent = '❌ Ce code est déjà utilisé sur un autre téléphone';
+                
+                // Option: Envoyer une notification à l'admin (console.log)
+                console.log('Tentative de partage:', enteredCode, deviceId, data.deviceId);
+            }
+        } else {
+            // Nouveau code - enregistrer l'appareil
+            await docRef.set({
+                deviceId: deviceId,
+                firstUsed: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            });
+            
+            loginSuccess(enteredCode);
+        }
+    } catch (error) {
+        console.error('Erreur Firebase:', error);
+        // Fallback - autoriser en cas d'erreur Firebase
+        loginSuccess(enteredCode);
+    }
+}
+
+function loginSuccess(code) {
+    codeActuel = code;
+    document.getElementById('loginContainer').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    startTimer();
+    document.getElementById('loginMessage').textContent = '';
+}
+
+function startTimer() {
+    timeLeft = 20 * 60;
+    updateTimer();
+    
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            autoLogout();
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+async function logout() {
+    clearInterval(timerInterval);
+    
+    // Supprimer l'enregistrement Firebase pour ce code
+    try {
+        await db.collection('devices').doc(codeActuel).delete();
+    } catch(e) {}
+    
+    codeActuel = CODE_APRES;
+    document.getElementById('loginContainer').style.display = 'flex';
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('accessCode').value = '';
+}
+
+function autoLogout() {
+    alert('⏰ Session expirée - Nouveau code requis');
+    logout();
+}
+
+// Fonction de calcul (votre logique originale)
+function calculate() {
+    const timeVal = document.getElementById('tIn').value;
+    const h1 = document.getElementById('h1').value;
+    const dL = document.getElementById('dL').value;
+    const hT = document.getElementById('hT').value;
+
+    if (!timeVal || !h1 || !dL || !hT) return;
+
+    let val1 = parseInt(h1, 16);
+    let valLast = parseInt(dL, 10);
+    let valTail = parseInt(hT, 16);
+    let delay = (val1 * 13.5) + (valLast * 3.5) + (valTail % 60);
+    let finalDelay = (delay % 210) + 50;
+
+    let parts = timeVal.split(':');
+    let d = new Date();
+    d.setHours(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
+    d.setSeconds(d.getSeconds() + finalDelay);
+
+    const result = d.toLocaleTimeString('fr-FR', { hour12: false });
+
+    document.getElementById('fTime').innerText = result;
+    document.getElementById('resBox').style.display = 'block';
+
+    historyData.unshift({ ref: timeVal, result });
+    if (historyData.length > 5) historyData.pop();
+    localStorage.setItem('aviator_history', JSON.stringify(historyData));
+    renderHistory();
+}
+
+function renderHistory() {
+    const list = document.getElementById('historyList');
+    list.innerHTML = historyData.map(item => `
+        <div class="history-item">
+            <span style="color:#6b6f7c">${item.ref}</span>
+            <span style="color:#00ff88">${item.result}</span>
+        </div>
+    `).join('');
+}
+
+document.getElementById('accessCode').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') verifyCode();
+});
+
+// Restaurer l'historique au chargement
+renderHistory();
+</script>
+
+<!-- Interface Utilisateur -->
+<div class="login-container" id="loginContainer">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Accès Sécurisé</h1>
+            <p class="login-subtitle">Protection anti-partage</p>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">CODE D'ACCÈS</label>
+            <div class="input-wrapper">
+                <input type="text" id="accessCode" placeholder="Entrez votre code">
+            </div>
+        </div>
+
+        <div class="security-badge">
+            <span>🔒 Protection niveau 3 · Anti-partage actif</span>
+        </div>
+
+        <button class="login-button" onclick="verifyCode()">
+            VALIDER L'ACCÈS
+        </button>
+
+        <div class="error-message" id="loginMessage"></div>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="session-card">
+        <div class="timer-section">
+            <div class="timer-header">
+                <span class="timer-label">Session active</span>
+                <button class="logout-btn" onclick="logout()">Déconnexion</button>
+            </div>
+            <div class="timer-value" id="timerDisplay">20:00</div>
+        </div>
+
+        <h2 class="calculator-title">⚡ AVIATOR STRATÉGIE V12</h2>
+
+        <div style="margin-bottom:20px">
+            <label class="input-label">Heure de référence</label>
+            <input type="text" class="calc-input" id="tIn" placeholder="00:38:12">
+        </div>
+
+        <div class="grid-3">
+            <div>
+                <label class="input-label">1er Hex</label>
+                <input type="text" class="calc-input" id="h1" maxlength="1">
+            </div>
+            <div>
+                <label class="input-label">Dernier Déc.</label>
+                <input type="text" class="calc-input" id="dL" maxlength="1">
+            </div>
+            <div>
+                <label class="input-label">Tail Hex</label>
+                <input type="text" class="calc-input" id="hT" maxlength="2">
+            </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Calculer</button>
+
+        <div class="result-box" id="resBox">
+            <div class="result-time" id="fTime">00:00:00</div>
+        </div>
+
+        <div style="margin-top:25px">
+            <div class="history-title">Historique</div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
